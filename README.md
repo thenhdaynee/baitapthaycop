@@ -66,14 +66,14 @@ Các dịch vụ chạy đồng thời:
 
 - Windows 11 + **WSL2**, distro **Ubuntu 26.04.1 LTS** (kernel `6.18.33.2-microsoft-standard-WSL2`).
 - **Docker 29.8.1**, **Docker Compose v5.5.1**.
-- Thư mục dự án: `/home/thanhmau/baitap`.
+- Thư mục dự án: `/home/thanhmau/BTL_Web_NguyenVanThanh` (tên project Docker giữ là `baitap` để không mất volume dữ liệu).
 
 ![Môi trường hệ thống và các container đang chạy](images/01-moi-truong-he-thong.png)
 
 ### 2.2. Cấu trúc thư mục dự án
 
 ```
-baitap/
+BTL_Web_NguyenVanThanh/
 ├── .env                  # Chứa token Cloudflare Tunnel (không commit)
 ├── .gitignore
 ├── docker-compose.yml
@@ -90,6 +90,8 @@ baitap/
 ### 2.3. Cấu hình `docker-compose.yml`
 
 ```yaml
+name: baitap
+
 services:
   nginx:
     image: nginx:alpine
@@ -245,8 +247,8 @@ msg.payload = {
     "ok": 1,
     "msg": "thành công",
     "dssv": [
-        { "name": "Cốp", "money": 123 },
-        { "name": "David", "money": 456 }
+        { "name": "Thanh", "NoPro": 123 },
+        { "name": "Thenk", "NoPro": 456 }
     ]
 };
 return msg;
@@ -275,8 +277,8 @@ Nhờ đó trình duyệt gọi **cùng origin** `https://web1.thanhdayne.id.vn/
   "ok": 1,
   "msg": "thành công",
   "dssv": [
-    { "name": "Cốp", "money": 123 },
-    { "name": "David", "money": 456 }
+    { "name": "Thanh", "NoPro": 123 },
+    { "name": "Thenk", "NoPro": 456 }
   ]
 }
 ```
@@ -304,7 +306,7 @@ async function loadData() {
 
             data.dssv.forEach(student => {
                 const li = document.createElement('li');
-                li.innerHTML = `<b>Họ tên:</b> ${student.name} | <b>Số tiền:</b> ${student.money} VNĐ`;
+                li.innerHTML = `<b>Họ tên:</b> ${student.name} | <b>NoPro:</b> ${student.NoPro}`;
                 list.appendChild(li);
             });
         }
@@ -315,7 +317,7 @@ async function loadData() {
 }
 ```
 
-Kết quả hiển thị trên Website 1 (trạng thái "thành công", danh sách Cốp/David):
+Kết quả hiển thị trên Website 1 (trạng thái "thành công", danh sách Thanh/Thenk):
 
 ![Website 1 hiển thị dữ liệu từ API](images/06-web1.png)
 
@@ -332,7 +334,7 @@ Kết quả hiển thị trên Website 1 (trạng thái "thành công", danh sá
 
 ```bash
 # 1. Di chuyển vào thư mục dự án
-cd /home/thanhmau/baitap
+cd /home/thanhmau/BTL_Web_NguyenVanThanh
 
 # 2. Tạo file .env chứa token tunnel (không commit)
 echo "CLOUDFLARE_TUNNEL_TOKEN=<token-cua-ban>" > .env
