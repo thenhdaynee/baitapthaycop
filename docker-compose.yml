@@ -42,7 +42,7 @@ services:
     image: cloudflare/cloudflared:latest
     container_name: cloudflare
     restart: always
-    command: tunnel --no-autoupdate run --token eyJhIjoiNGYzMjFiY2QxNDVlMTMwMTkzZjZmYjRmOGVkOWVmZjUiLCJ0IjoiM2E3ZDgxODMtMjRkNi00OGM2LWFiODItYWUyZTc5MzkxNTQzIiwicyI6Ik5qQmtZbUl4TmpJdE56bGhNQzAwWkdGakxXRXdZamd0TkdReFlqRmlaREF6WldJeCJ9
+    command: tunnel --no-autoupdate run --token ${CLOUDFLARE_TUNNEL_TOKEN}
 
 volumes:
   nodered_data:

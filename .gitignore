@@ -1,0 +1,6 @@
+# Token Cloudflare Tunnel (khong duoc commit)
+.env
+
+# File tam
+*.log
+.DS_Store
